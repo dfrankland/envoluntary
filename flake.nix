@@ -36,7 +36,7 @@
           # NB: use nightly for https://github.com/rust-lang/rustfmt/issues/6241
             (inputs.rust-overlay.lib.mkRustBin {} p).selectLatestNightlyWith (toolchain:
               toolchain.default.override {
-                extensions = ["rust-src"] ++ pkgs.lib.optionals pkgs.stdenv.isLinux ["llvm-tools-preview"];
+                extensions = ["rust-src"] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux ["llvm-tools-preview"];
               })
         );
         src = craneLib.cleanCargoSource ./.;
@@ -119,7 +119,7 @@
               cargoNextestPartitionsExtraArgs = "--no-tests=pass";
               # Currently only supported on Linux
               # https://github.com/NixOS/nixpkgs/blob/6a08e6bb4e46ff7fcbb53d409b253f6bad8a28ce/pkgs/by-name/ca/cargo-llvm-cov/package.nix#L94-L95
-              withLlvmCov = pkgs.stdenv.isLinux;
+              withLlvmCov = pkgs.stdenv.hostPlatform.isLinux;
               nativeBuildInputs = [pkgs.bash pkgs.fish pkgs.nushell pkgs.zsh pkgs.uutils-coreutils-noprefix];
               # Some tests use scripts which require an absolute path to bash.
               NIX_BIN_BASH = "${pkgs.bash}/bin/bash";
@@ -177,7 +177,7 @@
         in
           devshellDevShell {
             checks = inputs.self.checks.${system};
-            packages = pkgs.lib.optionals pkgs.stdenv.isLinux [pkgs.gcc];
+            packages = pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [pkgs.gcc];
           };
       };
       flake = {
