@@ -18,7 +18,7 @@ impl SimplifiedExitOk for ExitStatus {
         match num::NonZero::try_from(self.code().unwrap_or(-1)) {
             Ok(_) => Err(anyhow::format_err!(
                 "process exited unsuccessfully: {}",
-                &self
+                self
             )),
             Err(_) => Ok(()),
         }

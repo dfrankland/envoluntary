@@ -181,7 +181,7 @@ impl FlakeReference {
                     shellexpand::full(flake_uri.strip_prefix("path:").unwrap_or(flake_uri))?;
                 let expanded_flake_reference = format!(
                     "{}{}{}",
-                    &flake_dir_str,
+                    flake_dir_str,
                     flake_specifier.map(|_| "#").unwrap_or(""),
                     flake_specifier.unwrap_or("")
                 );
